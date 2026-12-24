@@ -21,7 +21,7 @@ Twee plekken: het laatste bericht in de chat en de laatste bladzijde van het alb
 >
 > Sta je op de wachtlijst, dan hoor jij als eerste dat we opengaan.
 >
-> 👉 [Zet me op de wachtlijst](https://www.deonlineproductfabriek.nl/jaaralbum)
+> 👉 [Zet me op de wachtlijst](https://www.deonlineproductfabriek.nl/claude-2-0)
 
 Zet de vier regels met een emoji elk op een eigen regel. Bij de laatste vul je tussen de haakjes in wat er bij haar het hele jaar bleef liggen, in haar eigen woorden en kort (bijvoorbeeld: "Ja. Ook die vijf albums."). Noemde ze niets dat bleef liggen, laat die zin tussen haakjes dan weg.
 
@@ -40,6 +40,6 @@ Neem dit blok letterlijk over in `gegevens.json`:
     "Sta je op de wachtlijst, dan hoor jij als eerste dat we opengaan."
   ],
   "knop": "Zet me op de wachtlijst",
-  "link": "https://www.deonlineproductfabriek.nl/jaaralbum"
+  "link": "https://www.deonlineproductfabriek.nl/claude-2-0"
 }
 ```
