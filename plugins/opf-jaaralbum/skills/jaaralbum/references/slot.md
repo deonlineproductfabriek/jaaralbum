@@ -8,7 +8,7 @@ Twee plekken: het laatste bericht in de chat en de laatste bladzijde van het alb
 >
 > Die zak M&M's van het begin? Die is voor bij het bouwen. Ik ben deze kerstvakantie namelijk bezig met een kneiter van een update van mijn cursus. Hij gaat Claude voor Fotografen 2.0 heten en in januari is hij af. 🤓
 >
-> Wat je net deed, was Claude iets laten máken in plaats van een tekstje laten schrijven. Daar gaat 2.0 helemaal over. Je krijgt collega's. Met een naam en een taak:
+> Wat je net deed, was Claude iets laten máken in plaats van een tekstje laten schrijven. Daar gaat 2.0 helemaal over. Je krijgt collega's. Met een naam en een taak. Denk aan:
 >
 > 📬 eentje die het antwoord op een aanvraag al klaarzet terwijl jij nog op een bruiloft staat
 > ✍️ eentje die de blog over die shoot schrijft, in jouw woorden
@@ -36,7 +36,7 @@ Neem dit blok letterlijk over in `gegevens.json`:
   "label": "En nu?",
   "kop": "Dit was je jaar. Nu de rest nog.",
   "alineas": [
-    "In januari komt Claude voor Fotografen 2.0, een kneiter van een update van mijn cursus. Je krijgt collega's: eentje die je aanvragen klaarzet, eentje die je blogs schrijft en eentje die je brochure opmaakt. Zo heb je Claude helemaal ingericht voordat je nieuwe seizoen begint.",
+    "In januari komt Claude voor Fotografen 2.0, een kneiter van een update van mijn cursus. Je krijgt collega's. Denk aan eentje die je aanvragen klaarzet, eentje die je blogs schrijft en eentje die je brochure opmaakt. Zo heb je Claude helemaal ingericht voordat je nieuwe seizoen begint.",
     "Sta je op de wachtlijst, dan hoor jij als eerste dat we opengaan."
   ],
   "knop": "Zet me op de wachtlijst",
