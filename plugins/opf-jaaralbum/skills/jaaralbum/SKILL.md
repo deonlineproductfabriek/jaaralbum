@@ -2,7 +2,7 @@
 name: jaaralbum
 description: Het Jaaralbum, de jaarterugblik voor fotografen met een eigen bedrijf. Loopt haar jaar door zoals ze een shoot afhandelt (inladen, uitzoeken, nabewerken, album, de volgende shoot), op basis van haar fotorol, agenda en cijfers. Levert haar bladerbare Jaaralbum, haar Jaarplan op één pagina en haar aantekeningen van het gesprek. Werkt in elk gesprek, ook zonder gekoppelde map; leest Over Mij als die er is. TRIGGERS op @jaaralbum, "jaaralbum", "mijn jaaralbum maken", "ik wil mijn jaar uitzoeken", "jaarterugblik", "terugkijken op mijn jaar", "jaarplan maken", "plan voor volgend jaar" van een fotograaf, en "@jaaralbum verder" met haar aantekeningen (of een contactvel uit een eerdere versie) erbij.
 metadata:
-  version: 0.5.0 (2026-12-24)
+  version: 0.5.1 (2026-12-24)
 ---
 
 # Het Jaaralbum
