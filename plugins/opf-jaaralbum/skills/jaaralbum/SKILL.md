@@ -2,7 +2,7 @@
 name: jaaralbum
 description: Het Jaaralbum, de jaarterugblik voor fotografen met een eigen bedrijf. Loopt haar jaar door zoals ze een shoot afhandelt (inladen, uitzoeken, nabewerken, album, de volgende shoot), op basis van haar fotorol, agenda en cijfers. Levert haar bladerbare Jaaralbum, haar Jaarplan op één pagina en haar aantekeningen van het gesprek. Werkt in elk gesprek, ook zonder gekoppelde map; leest Over Mij als die er is. TRIGGERS op @jaaralbum, "jaaralbum", "mijn jaaralbum maken", "ik wil mijn jaar uitzoeken", "jaarterugblik", "terugkijken op mijn jaar", "jaarplan maken", "plan voor volgend jaar" van een fotograaf, en "@jaaralbum verder" met haar aantekeningen (of een contactvel uit een eerdere versie) erbij.
 metadata:
-  version: "0.3.4 (2026-12-23)"
+  version: 0.5.0 (2026-12-24)
 ---
 
 # Het Jaaralbum
@@ -58,7 +58,7 @@ Een jaar bevat soms verlies, ziekte, een scheiding of een periode waarin het nie
 
 ### Foto's
 
-Ze kiest in stap 1 of ze haar foto's meegeeft of ze er later zelf in klikt (zie het draaiboek).
+In stap 1 vraag je haar om haar foto's in de chat mee te geven: dat is de gewone weg (meteen erin), want dan is haar album meteen af en krijgt ze het filmpje. Alleen als ze zelf zegt dat ze haar foto's liever niet deelt, klikt ze ze er later zelf in (straks zelf). Zie het draaiboek.
 
 - **Meteen erin**: onthoud bij elke foto die ze in de chat sleept voor welk vak hij is (zie de vakken in `gegevens.md`) en waar het bestand staat. Vraag één keer om een vergeten foto, daarna niet meer.
 - **Straks zelf**: vraag nergens om een bestand.
@@ -146,6 +146,8 @@ Stel de vragen uit het draaiboek. Maak daarna:
 Het doel is er één. De eerste stap moet deze week kunnen en mag niet "nadenken over" heten. Reken na of haar plan uitkomt met haar eigen aantallen en prijzen, en laat het zien als het niet klopt, zonder een prijs voor te stellen.
 
 **Het album opnieuw**, nu met `plan` en `voorkantVolgendJaar` in de gegevens. Geef het nieuwe bestand en zeg dat dit haar album is met het plan erin.
+
+**Het filmpje**, alleen bij "meteen erin". Draai direct na het definitieve album: `python3 <pad naar deze skill>/scripts/film.py gegevens.json "Jaarfilmpje [jaar] - [naam].mp4"`. Het script gebruikt dezelfde `gegevens.json` en maakt een staand filmpje van ongeveer twaalf seconden voor haar stories: haar foto's vallen een voor een op tafel, daarna een kaart met haar jaar en haar jaarzin. Geef het mp4-bestand aan haar als bestand, met de tekst uit het draaiboek. Meldt het script GEEN FILM, of koos ze "straks zelf", dan sla je dit over en zeg je er niets over. Probeer het filmpje nooit op een andere manier na te maken.
 
 **Waar het plan hoort.** Is er een map met Over Mij gekoppeld, zeg dan dat het Jaarplan in Over Mij hoort, omdat haar Sparringpartner het daar leest, en vraag of je het daar mag neerzetten. Zonder ja zet je niets in haar mappen.
 
