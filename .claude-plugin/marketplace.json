@@ -1,0 +1,18 @@
+{
+  "name": "het-jaaralbum",
+  "owner": {
+    "name": "De Online Productfabriek"
+  },
+  "metadata": {
+    "description": "Het Jaaralbum van De Online Productfabriek: de jaarterugblik voor fotografen.",
+    "version": "0.4.0"
+  },
+  "plugins": [
+    {
+      "name": "opf-jaaralbum",
+      "source": "./plugins/opf-jaaralbum",
+      "description": "Het Jaaralbum: zoek je jaar uit zoals je een shoot uitzoekt en maak je plan voor volgend jaar. Levert je bladerbare Jaaralbum, je Jaarplan en je aantekeningen.",
+      "version": "0.4.0"
+    }
+  ]
+}
