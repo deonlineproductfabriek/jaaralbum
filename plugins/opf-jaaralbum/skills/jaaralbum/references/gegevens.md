@@ -59,6 +59,7 @@ Zo schrijf je de teksten:
 Regels:
 
 - Precies vier seizoenen, met de namen Winter, Voorjaar, Zomer, Najaar, in die volgorde. De maanden mag je schuiven.
+- Ging er in een seizoen iets zwaars voorbij en houdt ze het klein, vul dan alleen in wat ze wilde. `quote` mag dan `""` zijn en `plus` en `min` mogen `[]` zijn: die plekken blijven gewoon wit.
 - Vier getallen op de titelpagina, die samen haar jaar vertellen. Niet alleen omzet.
 - Bedragen in `uren` zijn afgerond op hele euro's. `perUur` is de omzet per uur zonder btw. Pas `urenNoot` aan op wat je rekende: met of zonder btw, en of haar kosten eraf zijn. Gaf ze haar kosten, noem dan in `urenNoot` in één zin welk deel er na kosten ongeveer overblijft.
 - `uren` mag leeg zijn (`[]`) als ze geen uren gaf. `nieuw` mag weg als ze die vraag oversloeg.
