@@ -7,11 +7,12 @@ Foto's meegeven: zet in gegevens.json een blok "fotoBestanden" met per vak het p
 naar het bestand, bijvoorbeeld {"jaar": "/mnt/user-data/uploads/IMG_1.jpg"}.
 Vakken: jaar, nieuw, klant, vaker, winter-werk, winter-thuis, voorjaar-werk, voorjaar-thuis,
 zomer-werk, zomer-thuis, najaar-werk, najaar-thuis.
-Het albumbestand zelf (assets/album-motor.html) wordt nooit met de hand aangepast."""
-import base64, io, json, os, re, sys
+Het albumbestand zelf (assets/album-begin.html en album-eind.html, de gegevens komen ertussen)
+wordt nooit met de hand aangepast."""
+import base64, io, json, os, shutil, subprocess, sys, tempfile
 
 hier = os.path.dirname(os.path.abspath(__file__))
-motor = os.path.join(hier, '..', 'assets', 'album-motor.html')
+assets = os.path.join(hier, '..', 'assets')
 VAKKEN = ['jaar', 'nieuw', 'klant', 'vaker'] + [s + k for s in ('winter', 'voorjaar', 'zomer', 'najaar') for k in ('-werk', '-thuis')]
 
 g = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -25,6 +26,25 @@ if namen != ['winter', 'voorjaar', 'zomer', 'najaar']:
 tekst = json.dumps(g, ensure_ascii=False)
 if '\u2014' in tekst or '\u2013' in tekst:
     sys.exit('Er staat een lang gedachtestreepje in de gegevens. Vervang het door een komma of een punt.')
+
+
+
+def verklein_mac(pad, maat):
+    """Zonder Pillow op een Mac: verkleinen met sips, dat op elke Mac staat. Geeft (bytes, liggend) of None."""
+    if sys.platform != 'darwin' or not shutil.which('sips'):
+        return None
+    with tempfile.TemporaryDirectory() as map_:
+        uit = os.path.join(map_, 'foto.jpg')
+        subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '78', '-Z', str(maat), pad, '--out', uit],
+                       check=True, capture_output=True)
+        info = subprocess.run(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', '-g', 'orientation', uit],
+                              check=True, capture_output=True, text=True).stdout
+        w = dict(r.strip().split(': ', 1) for r in info.splitlines() if ': ' in r)
+        b, h = int(w['pixelWidth']), int(w['pixelHeight'])
+        if w.get('orientation', '1') in ('5', '6', '7', '8'):
+            b, h = h, b
+        return open(uit, 'rb').read(), b > h * 1.15
+
 
 fotos, meldingen = {}, []
 bestanden = g.pop('fotoBestanden', None) or {}
@@ -46,6 +66,10 @@ if bestanden:
                 im.thumbnail((1500, 1500) if vak == 'jaar' else (1100, 1100))
                 buf = io.BytesIO(); im.save(buf, 'JPEG', quality=78, optimize=True)
                 data = buf.getvalue()
+            elif (klein := verklein_mac(pad, 1500 if vak == 'jaar' else 1100)):
+                data, liggend = klein
+                if vak == 'jaar':
+                    g['fotoVanHetJaar']['liggend'] = liggend
             else:
                 data = open(pad, 'rb').read()
                 if len(data) > 900_000:
@@ -56,11 +80,9 @@ if bestanden:
     if fotos:
         g['fotos'] = fotos
 
-html = open(motor, encoding='utf-8').read()
+begin, eind = (open(os.path.join(assets, d), encoding='utf-8').read() for d in ('album-begin.html', 'album-eind.html'))
 blok = json.dumps(g, ensure_ascii=False).replace('</', '<\\/')
-nieuw, n = re.subn(r'(<script type="application/json" id="album-data">).*?(</script>)', lambda m: m.group(1) + blok + m.group(2), html, count=1, flags=re.S)
-if n != 1:
-    sys.exit('Het gegevensblok is niet gevonden in het albumbestand.')
+nieuw = begin + blok + eind
 open(sys.argv[2], 'w', encoding='utf-8').write(nieuw)
 print('Klaar:', sys.argv[2], round(len(nieuw.encode('utf-8')) / 1024), 'KB,', len(fotos), "foto's erin,", len(VAKKEN) - len(fotos), 'vakken open')
 for m in meldingen:

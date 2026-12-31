@@ -2,7 +2,7 @@
 name: jaaralbum
 description: Het Jaaralbum, de jaarterugblik voor fotografen met een eigen bedrijf. Loopt haar jaar door zoals ze een shoot afhandelt (inladen, uitzoeken, nabewerken, album, de volgende shoot), op basis van haar fotorol, agenda en cijfers. Levert haar bladerbare Jaaralbum, haar Jaarplan op één pagina en haar aantekeningen van het gesprek. Werkt in elk gesprek, ook zonder gekoppelde map; leest Over Mij als die er is. TRIGGERS op @jaaralbum, "jaaralbum", "mijn jaaralbum maken", "ik wil mijn jaar uitzoeken", "jaarterugblik", "terugkijken op mijn jaar", "jaarplan maken", "plan voor volgend jaar" van een fotograaf, en "@jaaralbum verder" met haar aantekeningen (of een contactvel uit een eerdere versie) erbij.
 metadata:
-  version: 0.5.1 (2026-12-24)
+  version: 0.5.2 (2026-12-30)
 ---
 
 # Het Jaaralbum
@@ -18,7 +18,7 @@ Lees eerst deze twee bestanden helemaal:
 1. `references/gesprek.md`: het draaiboek met de vaste teksten en alle vragen, in volgorde.
 2. `references/toon.md`: hoe je klinkt in alles wat je er zelf tussen zegt.
 
-`references/gegevens.md` en `references/slot.md` lees je pas bij stap 4. Het bestand `assets/album-motor.html` open je nooit: het is ruim een halve megabyte en je hebt het niet nodig om te lezen.
+`references/gegevens.md` en `references/slot.md` lees je pas bij stap 4. De bestanden `assets/album-begin.html` en `assets/album-eind.html` open je nooit: samen zijn ze ruim een halve megabyte en je hebt ze niet nodig om te lezen.
 
 ## De vijf stappen
 
@@ -117,11 +117,27 @@ Het album is een vast bestand met de vormgeving, de achtergrond, de lettertypen 
 
 1. Lees `references/gegevens.md` en `references/slot.md`.
 2. Schrijf `gegevens.json` in je werkmap. Bij "meteen erin" met het blok `fotoBestanden`.
-3. Draai: `python3 <pad naar deze skill>/scripts/vul.py gegevens.json "Jaaralbum [jaar] - [naam].html"`. Meldt het script een fout, los die op in `gegevens.json` en draai het opnieuw.
-4. Geef het html-bestand aan haar als bestand. Niet als geplakte code en niet als zelf geschreven pagina.
+3. Draai: `python3 <pad naar deze skill>/scripts/vul.py gegevens.json "Jaaralbum [jaar] - [naam].html"`. Meldt het script een fout, los die op in `gegevens.json` en draai het opnieuw. Werkt `python3` niet op deze computer, kijk dan bij "Zonder Python" hieronder.
+4. Zegt het script "Klaar", dan is het album goed. Open het niet zelf in een browser en maak er geen proefafdruk van: dat kost haar alleen wachttijd. Geef het html-bestand aan haar als bestand. Niet als geplakte code en niet als zelf geschreven pagina.
 5. Gebruik de vaste tekst uit het draaiboek.
 
 Bouw het album nooit zelf na. Kun je in dit gesprek geen bestanden maken of geen script draaien, zeg dat dan gewoon: leg uit dat het album een gesprek nodig heeft waarin Claude bestanden kan maken (in de instellingen onder Capabilities), en geef haar jaar als doorlopende tekst met dezelfde hoofdstukken, plus haar aantekeningen, zodat ze het album later alsnog kan laten maken.
+
+**Zonder Python.** Werk je op haar eigen computer, dan staat Python er soms niet op (op Windows is dat gewoon). Probeer eerst `python` en `py -3`. Lukt dat ook niet, laat haar dan niets installeren en zeg er niets over. Het album is namelijk drie bestanden achter elkaar: `album-begin.html`, `gegevens.json` en `album-eind.html`. Plak ze zo aan elkaar, zonder ze te openen:
+
+Op een Mac, of op Windows in Git Bash:
+
+```
+cat "<skill>/assets/album-begin.html" gegevens.json "<skill>/assets/album-eind.html" > "Jaaralbum [jaar] - [naam].html"
+```
+
+Op Windows in PowerShell, met overal het volledige pad:
+
+```
+$uit = [IO.File]::Create("<werkmap>\Jaaralbum [jaar] - [naam].html"); foreach ($f in "<skill>\assets\album-begin.html", "<werkmap>\gegevens.json", "<skill>\assets\album-eind.html") { $b = [IO.File]::ReadAllBytes($f); $uit.Write($b, 0, $b.Length) }; $uit.Close()
+```
+
+Maak `gegevens.json` met je schrijfgereedschap en niet via PowerShell, want dat zet er onzichtbare tekens voor. Laat `fotoBestanden` dan weg uit `gegevens.json` en controleer zelf wat het script anders controleert: vier seizoenen in de goede volgorde, geen lange gedachtestreepjes, geldige JSON. Haar foto's gaan op deze manier niet mee. Zeg dat in één zin bij het afleveren en gebruik verder de teksten van "straks zelf". Het filmpje sla je dan over.
 
 Vraagt ze om een aanpassing, pas dan `gegevens.json` aan en draai het script opnieuw. Pas aan wat ze vraagt en niets anders.
 
